@@ -1,0 +1,37 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #3a465c;
+  border-radius: 10px;
+  background: #161c29;
+  color: #e8ecf4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, color 160ms ease-out;
+
+  &:hover { border-color: #f2b134; color: #f2b134; }
+}
+
+.active { color: #f2b134; border-color: #f2b134; }
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: #2b3547;
+  color: #e8ecf4;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .button { gap: 6px; padding: 8px 10px; }
+  .button > span:not(.count) { display: none; }
+}

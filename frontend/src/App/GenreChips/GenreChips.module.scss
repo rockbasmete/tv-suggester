@@ -1,0 +1,32 @@
+.root { margin-bottom: 20px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #3a465c;
+  border-radius: 999px;
+  background: #161c29;
+  color: #c3c9d7;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover { border-color: #7fa2ff; color: #e8ecf4; }
+}
+
+.chipActive { background: #3159bd; border-color: #5d83dd; color: #fff; }
+
+.resetButton {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #b6bdd0;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover { color: #e8ecf4; }
+}

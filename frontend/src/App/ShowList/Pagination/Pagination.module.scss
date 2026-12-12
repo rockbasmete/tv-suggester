@@ -1,0 +1,23 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #3a465c;
+  border-radius: 8px;
+  background: #161c29;
+  color: #c3c9d7;
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.active) { border-color: #7fa2ff; color: #e8ecf4; }
+  &:disabled { opacity: 0.4; cursor: default; }
+}
+
+.active { background: #3159bd; border-color: #5d83dd; color: #fff; }

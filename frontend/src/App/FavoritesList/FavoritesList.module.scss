@@ -1,0 +1,39 @@
+.root { margin-top: 24px; }
+
+.title {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.status {
+  margin: 0;
+  padding: 48px 16px;
+  color: #a6aec0;
+  text-align: center;
+}
+
+.error {
+  padding: 20px;
+  border: 1px solid #9f3a51;
+  border-radius: 12px;
+  background: #2a1420;
+  text-align: center;
+
+  button {
+    min-height: 44px;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e53e5c;
+    color: #fff;
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,32 @@
+.form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1px solid #3a465c;
+  border-radius: 10px;
+  background: #161c29;
+  color: inherit;
+  font-size: 16px;
+
+  &::placeholder { color: #929caf; }
+  &:focus { border-color: #7fa2ff; }
+}
+
+.clearButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #3a465c;
+  border-radius: 10px;
+  background: transparent;
+  color: #b6bdd0;
+  cursor: pointer;
+
+  &:hover { color: #e8ecf4; border-color: #7fa2ff; }
+}
