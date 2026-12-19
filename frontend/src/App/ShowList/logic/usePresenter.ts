@@ -1,4 +1,5 @@
 import type { Show } from '../../../types/show';
+import { useShowCardVariant } from '../../logic/useShowCardVariant';
 
 interface ShowListProps {
   shows: Show[];
@@ -23,6 +24,7 @@ export const usePresenter = (props: ShowListProps) => {
   return {
     ...props,
     cards,
+    cardVariant: useShowCardVariant(),
     hasResults: shows.length > 0,
     emptyMessage: props.hasQuery
       ? 'Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр жанра.'

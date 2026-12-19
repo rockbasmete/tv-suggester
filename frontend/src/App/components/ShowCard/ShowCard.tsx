@@ -7,11 +7,14 @@ type ShowCardProps = Parameters<typeof usePresenter>[0];
 export const ShowCard = (props: ShowCardProps) => {
   const {
     title, imageUrl, rating, summary, url, meta, hasImage, onImageError,
-    isFavorite, isPending, favoriteLabel, starFill, onToggle,
+    isFavorite, isPending, favoriteLabel, starFill, onToggle, cardVariant,
   } = usePresenter(props);
 
   return (
-    <article className={styles.card}>
+    <article
+      className={cardVariant === 'spotlight' ? `${styles.card} ${styles.spotlight}` : styles.card}
+      data-variant={cardVariant}
+    >
       {hasImage ? (
         <img
           className={styles.poster}

@@ -1,3 +1,5 @@
+export type ShowCardVariant = 'classic' | 'spotlight';
+
 export interface Show {
   id: number;
   name: string;

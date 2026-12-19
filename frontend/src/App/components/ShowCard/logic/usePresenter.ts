@@ -1,15 +1,18 @@
 import { useMemo, useState } from 'react';
-import type { Show } from '../../../../types/show';
+import type { Show, ShowCardVariant } from '../../../../types/show';
 import { formatRating, getYear, stripHtml } from './helpers';
 
 interface ShowCardProps {
   show: Show;
   isFavorite: boolean;
   isPending: boolean;
+  cardVariant: ShowCardVariant;
   onFavoriteToggle: (show: Show) => void;
 }
 
-export const usePresenter = ({ show, isFavorite, isPending, onFavoriteToggle }: ShowCardProps) => {
+export const usePresenter = ({
+  show, isFavorite, isPending, cardVariant, onFavoriteToggle,
+}: ShowCardProps) => {
   const [isImageFailed, setImageFailed] = useState(false);
   const formatted = useMemo(() => ({
     title: show.name,
@@ -33,6 +36,7 @@ export const usePresenter = ({ show, isFavorite, isPending, onFavoriteToggle }: 
     meta: [formatted.year, formatted.language, formatted.genres].filter(Boolean).join(' · '),
     isFavorite,
     isPending,
+    cardVariant,
     favoriteLabel,
     starFill: isFavorite ? 'currentColor' : 'none',
     onToggle: () => onFavoriteToggle(show),

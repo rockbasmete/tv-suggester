@@ -3,6 +3,7 @@ import express from 'express';
 import { showsRouter } from './showsRouter.js';
 import { authRouter } from './authRouter.js';
 import { favoritesRouter } from './favoritesRouter.js';
+import { featureFlagsRouter } from './featureFlagsRouter.js';
 import { errorHandler, notFoundHandler } from './errorHandler.js';
 
 export const app = express();
@@ -17,5 +18,6 @@ app.get('/api/health', (request, response) => {
 app.use('/api/shows', showsRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/favorites', favoritesRouter);
+app.use('/api/feature-flags', featureFlagsRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -6,7 +6,7 @@ type FavoritesListProps = Parameters<typeof usePresenter>[0];
 
 export const FavoritesList = (props: FavoritesListProps) => {
   const {
-    cards, isLoading, error, hasResults, onRetry, onFavoriteToggle,
+    cards, isLoading, error, hasResults, onRetry, onFavoriteToggle, cardVariant,
   } = usePresenter(props);
 
   if (isLoading) return <p className={styles.status}>Загрузка избранного…</p>;
@@ -24,10 +24,10 @@ export const FavoritesList = (props: FavoritesListProps) => {
     <section className={styles.root} aria-labelledby="favorites-title">
       <h2 id="favorites-title" className={styles.title}>Избранное</h2>
       {hasResults ? (
-        <ul className={styles.list}>
+        <ul className={cardVariant === 'spotlight' ? `${styles.list} ${styles.spotlight}` : styles.list}>
           {cards.map((card) => (
             <li key={card.show.id}>
-              <ShowCard {...card} onFavoriteToggle={onFavoriteToggle} />
+              <ShowCard {...card} cardVariant={cardVariant} onFavoriteToggle={onFavoriteToggle} />
             </li>
           ))}
         </ul>
