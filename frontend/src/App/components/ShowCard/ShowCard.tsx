@@ -7,7 +7,7 @@ type ShowCardProps = Parameters<typeof usePresenter>[0];
 export const ShowCard = (props: ShowCardProps) => {
   const {
     title, imageUrl, rating, summary, url, meta, hasImage, onImageError,
-    isFavorite, isPending, favoriteLabel, starFill, onToggle, cardVariant,
+    isFavorite, isPending, favoriteLabel, starFill, onToggle, onTitleClick, cardVariant,
   } = usePresenter(props);
 
   return (
@@ -29,7 +29,9 @@ export const ShowCard = (props: ShowCardProps) => {
       <div className={styles.body}>
         <div className={styles.head}>
           <h3 className={styles.title}>
-            {url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}
+            {url ? (
+              <a href={url} target="_blank" rel="noreferrer" onClick={onTitleClick}>{title}</a>
+            ) : title}
           </h3>
           <div className={styles.actions}>
             <span className={styles.rating}><Star size={14} fill="currentColor" /> {rating}</span>

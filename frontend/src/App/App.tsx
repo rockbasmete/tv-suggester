@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react';
+import { BarChart3 } from 'lucide-react';
 import { usePresenter } from './logic/usePresenter';
 import styles from './App.module.scss';
 import { SearchBar } from './SearchBar/SearchBar';
@@ -9,15 +11,18 @@ import { AuthControls } from './AuthControls/AuthControls';
 import { LoginPage } from './LoginPage/LoginPage';
 import { Toast } from './Toast/Toast';
 
+const AnalyticsPage = lazy(() => import('./AnalyticsPage/AnalyticsPage')
+  .then((module) => ({ default: module.AnalyticsPage })));
+
 export const App = () => {
   const {
-    query, hasQuery, selectedGenre, isLoginView, isFavoritesView, toast,
-    shows, totalCount, currentPage, pageCount, genres,
+    query, hasQuery, selectedGenre, isLoginView, isFavoritesView, isAnalyticsView, toast,
+    shows, totalCount, currentPage, pageCount, genres, analyticsLabel,
     isLoading, error, retry, currentUser, isAuthLoading, isLogoutLoading, authError,
     favoriteShows, favoriteIds, favoritesCount, pendingFavoriteIds,
     isFavoritesLoading, favoritesError,
     onQueryChange, onGenreSelect, onPageChange, onLoginClick, onLoginSuccess,
-    onLoginCancel, onLogoutClick, onFavoritesClick, onFavoritesRetry,
+    onLoginCancel, onLogoutClick, onFavoritesClick, onFavoritesRetry, onAnalyticsClick,
     onFavoriteToggle, onToastClose,
   } = usePresenter();
 
@@ -29,6 +34,14 @@ export const App = () => {
           <p className={styles.subtitle}>Найди свой следующий сериал</p>
         </div>
         <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={isAnalyticsView ? `${styles.analyticsButton} ${styles.active}` : styles.analyticsButton}
+            onClick={onAnalyticsClick}
+          >
+            <BarChart3 size={18} />
+            <span>{analyticsLabel}</span>
+          </button>
           {currentUser && (
             <FavoritesButton
               count={favoritesCount}
@@ -48,7 +61,11 @@ export const App = () => {
 
       {authError && <p className={styles.authError} role="alert">{authError}</p>}
 
-      {isLoginView ? (
+      {isAnalyticsView ? (
+        <Suspense fallback={<p className={styles.status}>Загрузка аналитики…</p>}>
+          <AnalyticsPage />
+        </Suspense>
+      ) : isLoginView ? (
         <LoginPage onSuccess={onLoginSuccess} onCancel={onLoginCancel} />
       ) : isFavoritesView ? (
         <FavoritesList

@@ -1,0 +1,20 @@
+.root {
+  padding: 20px 0 8px;
+  border-bottom: 1px solid #2c3649;
+
+  h4 { margin: 0; color: #e8ecf4; font-size: 16px; }
+  p { margin: 4px 0 12px; color: #a6aec0; font-size: 13px; }
+}
+
+.chartScroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #53627b #131a27;
+}
+
+.chart { height: 340px; }
+
+@media (max-width: 480px) {
+  .chart { height: 320px; }
+}

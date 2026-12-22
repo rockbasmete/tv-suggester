@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Show, ShowCardVariant } from '../../../../types/show';
+import { trackEvent } from '../../../../logic/tasks/trackEvent';
 import { formatRating, getYear, stripHtml } from './helpers';
 
 interface ShowCardProps {
@@ -40,5 +41,8 @@ export const usePresenter = ({
     favoriteLabel,
     starFill: isFavorite ? 'currentColor' : 'none',
     onToggle: () => onFavoriteToggle(show),
+    onTitleClick: () => {
+      void trackEvent('show_opened', { showId: show.id, showName: show.name });
+    },
   };
 };

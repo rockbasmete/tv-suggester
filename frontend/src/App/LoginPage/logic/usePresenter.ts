@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { trackEvent } from '../../../logic/tasks/trackEvent';
 import { login } from './tasks/login';
 
 interface LoginPageProps {
@@ -39,6 +40,7 @@ export const usePresenter = ({
       await login(email);
       onSuccess();
     } catch (loginError) {
+      void trackEvent('login_failed');
       setError(loginError instanceof Error ? loginError.message : 'Не удалось войти.');
     } finally {
       setLoading(false);

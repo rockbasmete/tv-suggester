@@ -66,7 +66,7 @@ describe('App: поиск', () => {
 
     expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getByText('Delta Show')).toBeInTheDocument();
-    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('page=2');
+    expect(String(searchCalls().at(-1)?.[0])).toContain('page=2');
   });
 
   it('запрашивает у backend фильтрацию и её сброс', async () => {
@@ -78,7 +78,7 @@ describe('App: поиск', () => {
 
     expect(screen.getByText('Найдено шоу: 3')).toBeInTheDocument();
     expect(screen.queryByText('Gamma Show')).not.toBeInTheDocument();
-    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('genre=Comedy');
+    expect(String(searchCalls().at(-1)?.[0])).toContain('genre=Comedy');
 
     fireEvent.click(screen.getByRole('button', { name: 'Сбросить фильтр' }));
     await advance(0);
@@ -88,7 +88,15 @@ describe('App: поиск', () => {
   it('показывает ошибку поиска и повторяет запрос', async () => {
     render(<App />);
     await advance(0);
-    fetchMock.mockRejectedValueOnce(new Error('network down'));
+    const success = fetchMock.getMockImplementation();
+    let shouldFail = true;
+    fetchMock.mockImplementation((url: string, init?: RequestInit) => {
+      if (shouldFail && url.includes('/api/shows?')) {
+        shouldFail = false;
+        return Promise.reject(new Error('network down'));
+      }
+      return success!(url, init);
+    });
     await search('show');
 
     expect(screen.getByRole('alert')).toHaveTextContent(/не удалось загрузить/i);

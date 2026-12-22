@@ -1,0 +1,79 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border: 1px solid #2c3649;
+  border-radius: 14px;
+  background: #131a27;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #9bb7ff;
+
+  h3 { margin: 0; color: #e8ecf4; font-size: 16px; }
+  p { margin: 4px 0 0; color: #a6aec0; font-size: 13px; }
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  color: #c3c9d7;
+  font-size: 12px;
+
+  input {
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #3a465c;
+    border-radius: 8px;
+    background: #161c29;
+    color: #e8ecf4;
+    color-scheme: dark;
+    font: inherit;
+    font-size: 14px;
+  }
+}
+
+.controls button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #3a465c;
+  border-radius: 8px;
+  background: transparent;
+  color: #e8ecf4;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, color 160ms ease-out;
+
+  &:hover:not(:disabled) { border-color: #9bb7ff; color: #9bb7ff; }
+  &:disabled { opacity: 0.5; cursor: default; }
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #9bb7ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .root { align-items: stretch; flex-direction: column; }
+  .controls { align-items: flex-end; }
+}
+
+@media (max-width: 480px) {
+  .root { padding: 16px; }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .field input { width: 100%; min-width: 0; }
+  .controls button { grid-column: 1 / -1; }
+}

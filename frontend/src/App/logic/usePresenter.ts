@@ -1,11 +1,13 @@
 import { useCallback, useState } from 'react';
 import type { Show } from '../../types/show';
+import { trackEvent } from '../../logic/tasks/trackEvent';
 import { useAuth } from './useAuth';
 import { useFavorites } from './useFavorites';
 import { useShowsSearch } from './useShowsSearch';
 import { useToast } from './useToast';
+import { useAppAnalytics } from './useAppAnalytics';
+import type { AppView } from './types';
 
-type AppView = 'search' | 'favorites' | 'login';
 type AuthResult = ReturnType<typeof useAuth>;
 type SearchResult = ReturnType<typeof useShowsSearch>;
 type FavoritesResult = Omit<ReturnType<typeof useFavorites>, 'onFavoriteToggle'>;
@@ -17,11 +19,14 @@ export interface AppPresenterResult extends AuthResult, SearchResult, FavoritesR
   selectedGenre: string | null;
   isLoginView: boolean;
   isFavoritesView: boolean;
+  isAnalyticsView: boolean;
+  analyticsLabel: string;
   toast: ToastResult['toast'];
   onQueryChange: (value: string) => void;
   onGenreSelect: (genre: string | null) => void;
   onPageChange: (page: number) => void;
   onFavoritesClick: () => void;
+  onAnalyticsClick: () => void;
   onLoginClick: () => void;
   onLoginSuccess: () => void;
   onLoginCancel: () => void;
@@ -40,6 +45,7 @@ export const usePresenter = (): AppPresenterResult => {
   const favorites = useFavorites(auth.currentUser, notify);
   const { onLogoutClick: logout } = auth;
   const { onFavoriteToggle: toggleFavorite } = favorites;
+  useAppAnalytics(view);
 
   const onQueryChange = useCallback((value: string) => {
     setQuery(value);
@@ -50,11 +56,21 @@ export const usePresenter = (): AppPresenterResult => {
   const onGenreSelect = useCallback((genre: string | null) => {
     setSelectedGenre(genre);
     setPage(1);
+    void trackEvent('genre_selected', { genre });
+  }, []);
+
+  const onPageChange = useCallback((nextPage: number) => {
+    setPage(nextPage);
+    void trackEvent('pagination_changed', { page: nextPage });
   }, []);
 
   const onFavoritesClick = useCallback(() => {
-    setView((current) => current === 'favorites' ? 'search' : 'favorites');
-  }, []);
+    setView(view === 'favorites' ? 'search' : 'favorites');
+  }, [view]);
+
+  const onAnalyticsClick = useCallback(() => {
+    setView(view === 'analytics' ? 'search' : 'analytics');
+  }, [view]);
 
   const onLogoutClick = useCallback(async () => {
     await logout();
@@ -63,32 +79,24 @@ export const usePresenter = (): AppPresenterResult => {
 
   const onFavoriteToggle = useCallback((show: Show) => {
     if (!auth.currentUser) {
+      void trackEvent('favorite_auth_required', { showId: show.id, showName: show.name });
       setView('login');
       return;
     }
-
     void toggleFavorite(show);
   }, [auth.currentUser, toggleFavorite]);
 
   return {
-    query,
-    hasQuery: query.trim().length > 0,
-    selectedGenre,
+    query, hasQuery: query.trim().length > 0, selectedGenre,
     isLoginView: view === 'login',
     isFavoritesView: view === 'favorites' && Boolean(auth.currentUser),
-    toast,
-    ...auth,
-    ...search,
-    ...favorites,
-    onQueryChange,
-    onGenreSelect,
-    onPageChange: setPage,
-    onFavoritesClick,
+    isAnalyticsView: view === 'analytics',
+    analyticsLabel: view === 'analytics' ? 'К поиску' : 'Аналитика',
+    toast, ...auth, ...search, ...favorites,
+    onQueryChange, onGenreSelect, onPageChange, onFavoritesClick, onAnalyticsClick,
     onLoginClick: () => setView('login'),
     onLoginSuccess: () => setView('search'),
     onLoginCancel: () => setView('search'),
-    onLogoutClick,
-    onFavoriteToggle,
-    onToastClose: closeToast,
+    onLogoutClick, onFavoriteToggle, onToastClose: closeToast,
   };
 };

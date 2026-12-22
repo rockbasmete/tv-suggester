@@ -1,0 +1,28 @@
+.root { margin-top: 8px; }
+
+.header { margin-bottom: 24px; }
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.subtitle {
+  max-width: 70ch;
+  margin: 8px 0 0;
+  color: #a6aec0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .title { font-size: 24px; }
+  .subtitle { font-size: 14px; }
+}

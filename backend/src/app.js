@@ -4,6 +4,7 @@ import { showsRouter } from './showsRouter.js';
 import { authRouter } from './authRouter.js';
 import { favoritesRouter } from './favoritesRouter.js';
 import { featureFlagsRouter } from './featureFlagsRouter.js';
+import { analyticsRouter } from './analyticsRouter.js';
 import { errorHandler, notFoundHandler } from './errorHandler.js';
 
 export const app = express();
@@ -19,5 +20,6 @@ app.use('/api/shows', showsRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/favorites', favoritesRouter);
 app.use('/api/feature-flags', featureFlagsRouter);
+app.use('/api/analytics', analyticsRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);

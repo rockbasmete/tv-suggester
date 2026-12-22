@@ -1,0 +1,27 @@
+const chartLabels: Record<string, string> = {
+  app_opened: 'Запуск приложения',
+  'page_viewed.search': 'Экран поиска',
+  'page_viewed.favorites': 'Экран избранного',
+  'page_viewed.login': 'Экран входа',
+  'page_viewed.analytics': 'Экран аналитики',
+  page_viewed: 'Другие экраны',
+  search_input_changed: 'Ввод запроса',
+  search_submitted: 'Запуск поиска',
+  search_cleared: 'Очистка поиска',
+  search_completed: 'Результаты поиска',
+  search_failed: 'Ошибки поиска',
+  genre_selected: 'Фильтр жанра',
+  pagination_changed: 'Пагинация',
+  favorite_added: 'Добавление в избранное',
+  favorite_removed: 'Удаление из избранного',
+  favorite_auth_required: 'Избранное без входа',
+  show_opened: 'Открытие сериала',
+  login_succeeded: 'Успешный вход',
+  login_failed: 'Ошибка входа',
+  logout_clicked: 'Выход',
+  analytics_user_selected: 'Выбор истории',
+  analytics_refreshed: 'Обновление аналитики',
+  analytics_period_changed: 'Изменение периода',
+};
+
+export const getAnalyticsChartLabel = (key: string) => chartLabels[key] ?? key;
